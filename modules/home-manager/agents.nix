@@ -28,6 +28,7 @@ in
 
     programs.opencode = {
       enable = true;
+      mutableSettings = true;
       settings = {
         permission = {
           "*" = "allow";
@@ -37,6 +38,34 @@ in
           "skill" = "ask";
           "webfetch" = "ask";
           "external_directory" = "ask";
+        };
+
+        model = "ollama/gemma4:e2b";
+
+        provider.ollama = {
+          npm = "@ai-sdk/openai-compatible";
+          name = "Local LLM";
+          options.baseURL = "http://localhost:11434/v1";
+
+          models = {
+            "qwen3.5:9b" = {
+              name = "Qwen 3.5";
+
+              limit = {
+                context = 262144;
+                output = 8192;
+              };
+            };
+
+            "gemma4:e2b" = {
+              name = "Gemma 4";
+
+              limit = {
+                context = 131072;
+                output = 8192;
+              };
+            };
+          };
         };
       };
     };

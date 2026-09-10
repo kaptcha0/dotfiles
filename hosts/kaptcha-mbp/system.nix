@@ -1,10 +1,11 @@
 {
   inputs,
+  config,
   ...
 }:
 let
   self = inputs.self;
-  in
+in
 {
   ## generic stuff for nix darwin
   nix.settings.experimental-features = "nix-command flakes";
@@ -15,18 +16,19 @@ let
   system.stateVersion = 7;
 
   home-manager = {
-    useGlobalPkgs = true;
+    # useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit inputs self; };
+    extraSpecialArgs = { inherit inputs self; globalNixpkgs = config.nixpkgs; };
     users.kaptcha = ./home.nix;
+    
     sharedModules = [
-            inputs.stylix.homeModules.stylix
-          ];
+      inputs.stylix.homeModules.stylix
+    ];
   };
 
   users.users.kaptcha = {
-      name = "kaptcha";
-      home = "/Users/kaptcha";
-    };
+    name = "kaptcha";
+    home = "/Users/kaptcha";
+  };
 
 }

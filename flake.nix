@@ -51,7 +51,10 @@
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
-    mac-app-util.url = "github:hraban/mac-app-util";
+    mac-app-util = {
+      url = "github:hraban/mac-app-util";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Optional: Declarative tap management
     homebrew-core = {

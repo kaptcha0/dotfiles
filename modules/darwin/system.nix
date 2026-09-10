@@ -12,12 +12,18 @@ in
       tilesize = 32;
 
       persistent-apps = [
-        "/Applications/Orion.app"
-        "${pkgs.zed-editor}/Applications/Zed.app"
-        "${pkgs.ghostty-bin}/Applications/Ghostty.app"
+        "/Applications/Yab.app"
+        "/Applications/Nix Apps/Zed.app"
+        "/Applications/Nix Apps/Ghostty.app"
+        "/Applications/Capacities.app"
         "/System/Applications/Mail.app"
-        "/Applications/Logic Pro Creator Studio.app"
         "/Applications/Spotify.app"
+        {
+          spacer.small = true;
+        }
+        "/Applications/Affinity.app"
+        "/Applications/Logic Pro Creator Studio.app"
+        "/Applications/Final Cut Pro Creator Studio.app"
         {
           spacer.small = true;
         }
@@ -39,8 +45,8 @@ in
     NSGlobalDomain = {
       AppleICUForce24HourTime = true;
       AppleInterfaceStyle = "Dark";
+      AppleInterfaceStyleSwitchesAutomatically = true;
       AppleShowAllFiles = true;
-      InitialKeyRepeat = 2;
       KeyRepeat = 2;
     };
   };

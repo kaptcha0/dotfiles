@@ -1,5 +1,8 @@
 { ... }: {
   nix-homebrew = {
-    trust.formulae = [ ];
+    trust.formulae = [
+      "homebrew/homebrew-core/bettercap"
+      "homebrew/homebrew-core/yt-dlp"
+    ];
   };
 }

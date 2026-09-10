@@ -1,9 +1,13 @@
-{ self, ... }:
+{ self, globalNixpkgs, ... }:
 
 {
   imports = [
     "${self}/modules/home-manager"
   ];
+
+  nixpkgs = {
+    inherit (globalNixpkgs) config overlays;
+  };
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
