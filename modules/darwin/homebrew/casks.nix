@@ -7,6 +7,7 @@
     "orion"
 
     "raycast"
+    "opencode-desktop"
 
     "wireshark-app"
 

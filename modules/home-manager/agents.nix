@@ -5,8 +5,12 @@
   ...
 }:
 let
-  models = ["qwen3.5:9b" "gemma4:e2b"];
+  models = [
+    "qwen3.5:9b"
+    "gemma4:e2b"
+  ];
   model = builtins.elemAt models 0;
+  ctx = 32768;
 in
 {
   options.agents.enable = lib.mkEnableOption "enable ai agents";
@@ -20,6 +24,11 @@ in
     services.ollama = {
       enable = true;
       port = 11434;
+      environmentVariables = {
+          OLLAMA_CONTEXT_LENGTH = "32768";
+          OLLAMA_FLASH_ATTENTION = "1";
+          OLLAMA_MAX_LOADED_MODELS = "1"; # you're tight on RAM
+        };
     };
 
     programs.claude-code = {
@@ -40,7 +49,7 @@ in
           "external_directory" = "ask";
         };
 
-        model = "ollama/gemma4:e2b";
+        model = "ollama/${model}";
 
         provider.ollama = {
           npm = "@ai-sdk/openai-compatible";
@@ -52,7 +61,7 @@ in
               name = "Qwen 3.5";
 
               limit = {
-                context = 262144;
+                context = ctx;
                 output = 8192;
               };
             };
@@ -61,10 +70,17 @@ in
               name = "Gemma 4";
 
               limit = {
-                context = 131072;
+                context = ctx;
                 output = 8192;
               };
             };
+          };
+        };
+
+        mcp = {
+          capacities = {
+            type = "remote";
+            url = "https://api.capacities.io/mcp";
           };
         };
       };

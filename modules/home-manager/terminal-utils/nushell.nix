@@ -19,6 +19,7 @@
       envFile.source = inputs.self + /configs/nushell/env.nu;
       shellAliases = config.home.shellAliases;
       environmentVariables = config.home.sessionVariables;
+      loadSessionVariables = true;
     };
   };
 
