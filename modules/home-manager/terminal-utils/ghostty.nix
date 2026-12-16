@@ -18,7 +18,9 @@ in
   config = lib.mkIf config.ghostty.enable {
     programs.ghostty = {
       enable = true;
-      package = pkgs.emptyDirectory;
+      # installed outside Home Manager (ghostty-bin on macOS)
+      package = null;
+      systemd.enable = false; # needs a package
       settings = {
         custom-shader = customShader;
       };

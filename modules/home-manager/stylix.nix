@@ -29,7 +29,11 @@ in
       image = inputs.self + /configs/bgs/sea-train.png;
     };
 
+    # Home Manager is ahead of Stylix on unstable
+    stylix.enableReleaseChecks = false;
+
     stylix.targets = {
+      river.enable = false; # unused, and sets a renamed option
       qt.enable = pkgs.stdenv.hostPlatform.isLinux;
       fontconfig.enable = true;
     };

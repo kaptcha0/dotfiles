@@ -38,6 +38,8 @@ in
     programs.opencode = {
       enable = true;
       mutableSettings = true;
+      tui = lib.mkForce { }; # OpenCode 2 ignores tui.json
+      cli.theme.name = "stylix";
       settings = {
         permission = {
           "*" = "allow";
