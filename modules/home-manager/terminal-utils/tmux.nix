@@ -13,7 +13,6 @@
 
   config = lib.mkIf config.tmux.enable {
     programs.tmux.enable = true;
-    programs.tmux.package = pkgs.emptyDirectory;
 
     home.file = {
       ".config/tmux" = {

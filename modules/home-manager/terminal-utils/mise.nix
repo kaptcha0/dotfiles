@@ -6,8 +6,6 @@
   };
 
   config = lib.mkIf config.mise.enable {
-    home.packages = with pkgs; [ mise ];
-
     programs.mise = {
       enable = true;
 

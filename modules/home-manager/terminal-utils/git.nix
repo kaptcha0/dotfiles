@@ -13,14 +13,12 @@
 
   config = lib.mkIf config.git.enable {
     home.packages = with pkgs; [
-      git
       gitui
       gh
     ];
 
     programs.git = {
       enable = true;
-      package = pkgs.emptyDirectory;
       lfs.enable = true;
       settings = {
         user.name = "kaptcha0";

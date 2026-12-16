@@ -12,8 +12,6 @@
   };
 
   config = lib.mkIf config.starship.enable {
-    home.packages = with pkgs; [ starship ];
-
     # home.file = {
     #   ".config/starship.toml" = {
     #     source = inputs.self + /configs/starship/starship.toml;
