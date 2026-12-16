@@ -45,7 +45,7 @@ in
     NSGlobalDomain = {
       AppleICUForce24HourTime = true;
       AppleInterfaceStyle = "Dark";
-      AppleInterfaceStyleSwitchesAutomatically = true;
+      AppleInterfaceStyleSwitchesAutomatically = false;
       AppleShowAllFiles = true;
       KeyRepeat = 2;
     };
